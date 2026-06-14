@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Man In Pride | Premium Men's Fashion - Ulhasnagar</title>
+<style>
+  :root{
+    --black:#0d0d0d;
+    --gold:#c9a24a;
+    --cream:#f5f1e8;
+    --gray:#8a8a8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--cream);color:var(--black);line-height:1.6;}
+  h1,h2,h3{font-family:'Georgia',serif;letter-spacing:1px;}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 6%;
+    background:rgba(13,13,13,0.92);
+    backdrop-filter:blur(6px);
+    z-index:100;
+    transition:.3s;
+  }
+  .logo{color:var(--gold);font-size:1.6rem;font-weight:700;letter-spacing:3px;}
+  nav a{color:var(--cream);text-decoration:none;margin-left:30px;font-size:.95rem;letter-spacing:1px;transition:.3s;}
+  nav a:hover{color:var(--gold);}
+
+  /* Hero */
+  .hero{
+    height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;color:var(--cream);
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),
+      url('https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    padding:0 20px;
+  }
+  .hero p.tag{color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:15px;font-size:.9rem;}
+  .hero h1{font-size:clamp(2.5rem,7vw,5rem);margin-bottom:20px;}
+  .hero p.sub{max-width:600px;color:#ddd;margin-bottom:35px;font-size:1.1rem;}
+  .btn{
+    display:inline-block;padding:14px 38px;border:2px solid var(--gold);
+    color:var(--gold);text-decoration:none;letter-spacing:2px;
+    text-transform:uppercase;font-size:.85rem;transition:.3s;
+  }
+  .btn:hover{background:var(--gold);color:var(--black);}
+
+  /* Sections */
+  section{padding:90px 6%;}
+  .section-title{text-align:center;margin-bottom:60px;}
+  .section-title p{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin-bottom:10px;}
+  .section-title h2{font-size:2.4rem;}
+
+  /* About */
+  .about{display:flex;gap:60px;align-items:center;flex-wrap:wrap;}
+  .about img{flex:1;min-width:300px;width:100%;border-radius:4px;}
+  .about-text{flex:1;min-width:300px;}
+  .about-text p{margin-bottom:20px;color:#444;}
+
+  /* Categories */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
+  .card{
+    position:relative;height:380px;overflow:hidden;border-radius:4px;
+    cursor:pointer;display:block;
+  }
+  .card img{width:100%;height:100%;object-fit:cover;transition:.5s;}
+  .card:hover img{transform:scale(1.08);}
+  .card .overlay{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:25px;background:linear-gradient(transparent,rgba(0,0,0,.85));
+    color:#fff;
+  }
+  .card .overlay h3{font-size:1.4rem;}
+  .card .overlay span{color:var(--gold);font-size:.85rem;letter-spacing:2px;}
+
+  /* Reviews */
+  .review-card{
+    background:#fff;padding:30px;border-radius:6px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+  }
+  .review-card .stars{color:var(--gold);font-size:1.2rem;margin-bottom:15px;}
+  .review-card p{color:#444;margin-bottom:15px;font-style:italic;}
+  .review-card h4{font-size:.95rem;color:var(--black);}
+
+  /* Why choose us */
+  .features{background:var(--black);color:var(--cream);}
+  .features .section-title h2,.features .section-title p{color:var(--cream);}
+  .features .section-title p{color:var(--gold);}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;text-align:center;}
+  .feature-grid .icon{font-size:2.2rem;color:var(--gold);margin-bottom:15px;}
+  .feature-grid h3{margin-bottom:10px;font-size:1.2rem;}
+  .feature-grid p{color:#bbb;font-size:.95rem;}
+
+  /* Visit / Contact */
+  .contact{display:flex;flex-wrap:wrap;gap:50px;}
+  .contact-info{flex:1;min-width:280px;}
+  .contact-info h3{margin:20px 0 8px;color:var(--gold);font-size:1rem;letter-spacing:2px;text-transform:uppercase;}
+  .contact-info p, .contact-info a{color:#333;text-decoration:none;font-size:1.05rem;}
+  .contact-info a:hover{color:var(--gold);}
+  .map{flex:1;min-width:280px;}
+  .map iframe{width:100%;height:350px;border:0;border-radius:4px;}
+
+  /* Footer */
+  footer{
+    background:var(--black);color:#999;text-align:center;
+    padding:30px 20px;font-size:.85rem;letter-spacing:1px;
+  }
+  footer span{color:var(--gold);}
+
+  /* Floating WhatsApp */
+  .whatsapp{
+    position:fixed;bottom:25px;right:25px;z-index:200;
+    background:#25D366;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.3);text-decoration:none;
+  }
+  .whatsapp svg{width:30px;height:30px;fill:#fff;}
+
+  @media(max-width:768px){
+    nav{display:none;}
+    section{padding:60px 5%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MAN IN PRIDE</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#collections">Collections</a>
+    <a href="#why">Why Us</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="tag">Ulhasnagar's Finest</p>
+  <h1>MAN IN PRIDE</h1>
+  <p class="sub">Premium men's fashion that defines confidence. Step in, step up — discover styles that speak for you.</p>
+  <a href="#visit" class="btn">Visit Us</a>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <p>Our Story</p>
+    <h2>Style With Pride</h2>
+  </div>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1487222484170-f4cd6d860ca6?auto=format&fit=crop&w=900&q=80" alt="Man In Pride Store">
+    <div class="about-text">
+      <p>At <strong>Man In Pride</strong>, we believe fashion is more than clothing — it's an expression of who you are. Located in the heart of Ulhasnagar, our store brings you a curated collection of men's wear that blends comfort, quality, and the latest trends.</p>
+      <p>From everyday casuals to sharp formal looks and festive ethnic wear, every piece is handpicked to help you walk in with confidence and walk out with pride.</p>
+      <p>Friendly service, honest prices, and styles for every occasion — that's the Man In Pride promise.</p>
+    </div>
+  </div>
+</section>
+
+<section id="collections" style="background:#efe9dc;">
+  <div class="section-title">
+    <p>Explore</p>
+    <h2>Our Collections</h2>
+  </div>
+  <div class="grid">
+    <a class="card" href="gallery.html?cat=casual">
+      <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Casual Wear">
+      <div class="overlay"><span>NEW ARRIVALS</span><h3>Casual Wear</h3></div>
+    </a>
+    <a class="card" href="gallery.html?cat=formal">
+      <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80" alt="Formal Shirts">
+      <div class="overlay"><span>OFFICE READY</span><h3>Formal Shirts</h3></div>
+    </a>
+    <a class="card" href="gallery.html?cat=denim">
+      <img src="https://images.unsplash.com/photo-1602293589930-45821457e96b?auto=format&fit=crop&w=600&q=80" alt="Denim Collection">
+      <div class="overlay"><span>STREET STYLE</span><h3>Denim & Jeans</h3></div>
+    </a>
+    <a class="card" href="gallery.html?cat=ethnic">
+      <img src="https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=600&q=80" alt="Ethnic Wear">
+      <div class="overlay"><span>FESTIVE</span><h3>Ethnic Wear</h3></div>
+    </a>
+  </div>
+</section>
+
+<section id="why" class="features">
+  <div class="section-title">
+    <p>Why Man In Pride</p>
+    <h2>The Pride Promise</h2>
+  </div>
+  <div class="feature-grid">
+    <div>
+      <div class="icon">★</div>
+      <h3>Quality Fabrics</h3>
+      <p>Carefully sourced materials that look great and last long.</p>
+    </div>
+    <div>
+      <div class="icon">₹</div>
+      <h3>Honest Pricing</h3>
+      <p>Premium style without the premium price tag.</p>
+    </div>
+    <div>
+      <div class="icon">⟲</div>
+      <h3>Latest Trends</h3>
+      <p>Fresh stock every season, so you're always ahead of style.</p>
+    </div>
+    <div>
+      <div class="icon">♥</div>
+      <h3>Friendly Service</h3>
+      <p>Our team helps you find exactly what fits you best.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#efe9dc;">
+  <div class="section-title">
+    <p>Customer Love</p>
+    <h2>What Our Customers Say</h2>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Great collection and amazing quality. Staff helped me pick the perfect outfit for a wedding. Highly recommend!"</p>
+      <h4>— Rohan Patil</h4>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Best men's store in Ulhasnagar. Affordable prices and latest trends, always my go-to place."</p>
+      <h4>— Vikas Sharma</h4>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Loved the ethnic wear collection. Friendly staff and nice ambience. Will visit again."</p>
+      <h4>— Akash Jadhav</h4>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:50px;">
+    <a class="btn" style="border-color:var(--black);color:var(--black);" href="https://search.google.com/local/writereview?placeid=0x3be794165aee759f:0x3337589c2f9a99c3" target="_blank">Read / Write a Review on Google</a>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="section-title">
+    <p>Get In Touch</p>
+    <h2>Visit Our Store</h2>
+  </div>
+  <div class="contact">
+    <div class="contact-info">
+      <h3>Address</h3>
+      <p>Shop No. 2 & 3, Om Apartment,<br>Central Hospital Road, Opp. Bank Of Baroda,<br>Ulhasnagar, Maharashtra 421002</p>
+      <h3>Phone / WhatsApp</h3>
+      <a href="tel:+919323106528">+91 93231 06528</a>
+      <h3>Hours</h3>
+      <p>Open Daily &nbsp;·&nbsp; 10:00 AM – 9:30 PM</p>
+    </div>
+    <div class="map">
+      <iframe src="https://www.google.com/maps?q=No.2%26+3,+Man+In+Pride,+Om+Apt,+Shop,+2,+Central+Hospital+Rd,+opp.+Bank+Of+Baroda,+Ulhasnagar,+Maharashtra+421002&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Man In Pride</span> · Ulhasnagar, Maharashtra · All Rights Reserved
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919323106528" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.88 11.91L4 20l4.2-1.1a7.9 7.9 0 0 0 3.84 1h.01a7.94 7.94 0 0 0 5.55-13.58zM12.05 18.4a6.57 6.57 0 0 1-3.36-.92l-.24-.14-2.49.65.67-2.43-.16-.25a6.6 6.6 0 1 1 5.58 3.09zm3.62-4.94c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.78-.11.13-.23.15-.43.05-.2-.1-.84-.31-1.6-.99-.59-.53-.99-1.18-1.1-1.38-.12-.2-.01-.31.08-.43.09-.11.2-.28.31-.42.1-.13.13-.23.2-.39.07-.15.03-.28-.03-.39-.07-.1-.6-1.45-.83-1.98-.22-.52-.45-.45-.62-.46-.16-.01-.34-.01-.52-.01-.18 0-.46.07-.7.34-.25.27-.95.93-.95 2.27 0 1.34.97 2.64 1.11 2.83.13.18 1.8 2.75 4.37 3.75 2.57 1 2.57.67 3.03.63.47-.04 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.2-.06-.1-.21-.16-.42-.27z"/></svg>
+</a>
+
+</body>
+</html>

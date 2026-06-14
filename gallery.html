@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Man In Pride</title>
+<style>
+  :root{
+    --black:#0d0d0d;
+    --gold:#c9a24a;
+    --cream:#f5f1e8;
+    --gray:#8a8a8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--cream);color:var(--black);line-height:1.6;}
+  h1,h2,h3{font-family:'Georgia',serif;letter-spacing:1px;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 6%;background:var(--black);
+  }
+  .logo{color:var(--gold);font-size:1.6rem;font-weight:700;letter-spacing:3px;text-decoration:none;}
+  header a.back{color:var(--cream);text-decoration:none;font-size:.9rem;letter-spacing:1px;}
+  header a.back:hover{color:var(--gold);}
+
+  .page-header{text-align:center;padding:60px 6% 30px;}
+  .page-header p{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin-bottom:10px;}
+  .page-header h1{font-size:2.4rem;}
+
+  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 6% 50px;}
+  .tabs a{
+    padding:10px 24px;border:2px solid var(--black);border-radius:30px;
+    color:var(--black);text-decoration:none;letter-spacing:1px;font-size:.85rem;
+    text-transform:uppercase;transition:.3s;
+  }
+  .tabs a.active, .tabs a:hover{background:var(--black);color:var(--cream);}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;padding:0 6% 80px;
+  }
+  .placeholder{
+    height:300px;border-radius:6px;
+    background:#e6dfd0;
+    display:flex;align-items:center;justify-content:center;
+    border:2px dashed #c9c2b2;
+    color:#aaa;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;
+  }
+
+  footer{
+    background:var(--black);color:#999;text-align:center;
+    padding:30px 20px;font-size:.85rem;letter-spacing:1px;
+  }
+  footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">MAN IN PRIDE</a>
+  <a class="back" href="index.html#collections">← Back to Home</a>
+</header>
+
+<div class="page-header">
+  <p>Gallery</p>
+  <h1 id="cat-title">Our Collection</h1>
+</div>
+
+<div class="tabs">
+  <a href="gallery.html?cat=casual" data-cat="casual">Casual Wear</a>
+  <a href="gallery.html?cat=formal" data-cat="formal">Formal Shirts</a>
+  <a href="gallery.html?cat=denim" data-cat="denim">Denim & Jeans</a>
+  <a href="gallery.html?cat=ethnic" data-cat="ethnic">Ethnic Wear</a>
+</div>
+
+<div class="grid" id="gallery-grid"></div>
+
+<footer>
+  © 2026 <span>Man In Pride</span> · Ulhasnagar, Maharashtra · All Rights Reserved
+</footer>
+
+<script>
+  const titles = {
+    casual: 'Casual Wear',
+    formal: 'Formal Shirts',
+    denim: 'Denim & Jeans',
+    ethnic: 'Ethnic Wear'
+  };
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || 'casual';
+
+  document.getElementById('cat-title').textContent = titles[cat] || 'Our Collection';
+
+  document.querySelectorAll('.tabs a').forEach(a => {
+    if (a.dataset.cat === cat) a.classList.add('active');
+  });
+
+  const grid = document.getElementById('gallery-grid');
+  for (let i = 0; i < 8; i++) {
+    const div = document.createElement('div');
+    div.className = 'placeholder';
+    div.textContent = 'Photo coming soon';
+    grid.appendChild(div);
+  }
+</script>
+
+</body>
+</html>
